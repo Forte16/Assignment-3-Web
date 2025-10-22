@@ -1,0 +1,166 @@
+<% content_for :title, @user.name %>
+
+<div class="container mt-4">
+  <div class="row">
+    <!-- User Profile Card -->
+    <div class="col-lg-4 mb-4">
+      <div class="card shadow">
+        <div class="card-body text-center p-4">
+          <div class="mb-3">
+            <i class="bi bi-person-circle text-primary" style="font-size: 5rem;"></i>
+          </div>
+          <h2 class="card-title"><%= @user.name %></h2>
+          <p class="text-muted"><%= @user.email %></p>
+
+          <hr>
+
+          <div class="row text-center mb-3">
+            <div class="col-6">
+              <h4 class="text-primary"><%= @challenges.count %></h4>
+              <small class="text-muted">Joined Challenges</small>
+            </div>
+            <div class="col-6">
+              <h4 class="text-success"><%= @total_points %></h4>
+              <small class="text-muted">Total Points</small>
+            </div>
+          </div>
+
+          <div class="row text-center">
+            <div class="col-6">
+              <h4 class="text-warning"><%= @earned_badges.count %></h4>
+              <small class="text-muted">Badges Earned</small>
+            </div>
+            <div class="col-6">
+              <h4 class="text-info"><%= @created_challenges.count %></h4>
+              <small class="text-muted">Created Challenges</small>
+            </div>
+          </div>
+
+          <% if current_user == @user %>
+            <hr>
+            <div class="d-grid gap-2">
+              <%= link_to edit_user_path(@user), class: "btn btn-primary" do %>
+                <i class="bi bi-pencil"></i> Edit Profile
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-8">
+      <!-- Badges Section -->
+      <div class="card shadow mb-4">
+        <div class="card-header bg-warning text-white">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+              <i class="bi bi-award"></i> Recent Badges
+            </h5>
+            <% if @earned_badges.any? %>
+              <%= link_to badges_user_path(@user), class: "btn btn-sm btn-light" do %>
+                View All <i class="bi bi-arrow-right"></i>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+        <div class="card-body">
+          <% if @earned_badges.any? %>
+            <div class="row">
+              <% @earned_badges.first(3).each do |user_badge| %>
+                <div class="col-md-4 mb-3">
+                  <div class="text-center">
+                    <i class="bi bi-award text-warning" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-2"><%= user_badge.badge.name %></h6>
+                    <small class="text-muted">
+                      <%= time_ago_in_words(user_badge.awarded_at) %> ago
+                    </small>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% else %>
+            <p class="text-muted mb-0">
+              <i class="bi bi-info-circle"></i>
+              No badges earned yet. Participate in challenges to earn achievements!
+            </p>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Participating Challenges -->
+      <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">
+            <i class="bi bi-trophy"></i> Participating in Challenges
+          </h5>
+        </div>
+        <div class="card-body">
+          <% if @challenges.any? %>
+            <div class="list-group">
+              <% @challenges.each do |challenge| %>
+                <%= link_to challenge, class: "list-group-item list-group-item-action" do %>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <h6 class="mb-1"><%= challenge.title %></h6>
+                      <small class="text-muted">
+                        <i class="bi bi-person"></i> Created by <%= challenge.creator.name %>
+                      </small>
+                    </div>
+                    <div class="text-end">
+                      <span class="badge bg-secondary"><%= challenge.category %></span>
+                      <br>
+                      <small class="text-muted">
+                        <%= challenge.start_date.strftime("%b %d") %> - <%= challenge.end_date.strftime("%b %d") %>
+                      </small>
+                    </div>
+                  </div>
+                <% end %>
+              <% end %>
+            </div>
+          <% else %>
+            <p class="text-muted mb-0">
+              <i class="bi bi-info-circle"></i>
+              Not participating in any challenges yet.
+              <%= link_to "Browse challenges", challenges_path, class: "text-decoration-none" %> to get started!
+            </p>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Created Challenges -->
+      <% if @created_challenges.any? %>
+        <div class="card shadow mb-4">
+          <div class="card-header bg-info text-white">
+            <h5 class="mb-0">
+              <i class="bi bi-plus-circle"></i> Created Challenges
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="list-group">
+              <% @created_challenges.each do |challenge| %>
+                <%= link_to challenge, class: "list-group-item list-group-item-action" do %>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <h6 class="mb-1"><%= challenge.title %></h6>
+                      <small class="text-muted">
+                        <i class="bi bi-people"></i> <%= challenge.users.count %> participants
+                      </small>
+                    </div>
+                    <div class="text-end">
+                      <span class="badge bg-secondary"><%= challenge.category %></span>
+                      <br>
+                      <small class="text-muted">
+                        <%= challenge.start_date.strftime("%b %d") %> - <%= challenge.end_date.strftime("%b %d") %>
+                      </small>
+                    </div>
+                  </div>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<%= form_with model: [progress_entry.challenge, progress_entry], local: true do |f| %>
+  <% if progress_entry.errors.any? %>
+    <div class="alert alert-danger">
+      <h5><%= pluralize(progress_entry.errors.count, "error") %> prohibited this entry from being saved:</h5>
+      <ul class="mb-0">
+        <% progress_entry.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :entry_date, "Entry Date & Time", class: "form-label" %>
+    <%= f.datetime_local_field :entry_date, class: "form-control #{'is-invalid' if progress_entry.errors[:entry_date].any?}",
+        required: true, max: Time.current.strftime("%Y-%m-%dT%H:%M") %>
+    <small class="form-text text-muted">When did you complete this activity?</small>
+    <% if progress_entry.errors[:entry_date].any? %>
+      <div class="invalid-feedback d-block">
+        <%= progress_entry.errors[:entry_date].join(', ') %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :points, "Points Earned", class: "form-label" %>
+    <%= f.number_field :points, class: "form-control #{'is-invalid' if progress_entry.errors[:points].any?}",
+        min: 0, step: 1, placeholder: "e.g., 10", required: true %>
+    <small class="form-text text-muted">
+      Enter the points you earned for this activity
+      <% if progress_entry.challenge.point_rule.present? %>
+        <br><strong>Point Rules:</strong> <%= progress_entry.challenge.point_rule %>
+      <% end %>
+    </small>
+    <% if progress_entry.errors[:points].any? %>
+      <div class="invalid-feedback d-block">
+        <%= progress_entry.errors[:points].join(', ') %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= f.submit progress_entry.new_record? ? "Log Progress" : "Update Progress",
+        class: "btn btn-primary" %>
+    <%= link_to "Cancel", progress_entry.challenge, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

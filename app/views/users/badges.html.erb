@@ -1,0 +1,59 @@
+<% content_for :title, "#{@user.name}'s Badges" %>
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>
+          <i class="bi bi-award text-warning"></i>
+          <%= @user.name %>'s Badges
+        </h1>
+        <%= link_to user_path(@user), class: "btn btn-outline-secondary" do %>
+          <i class="bi bi-arrow-left"></i> Back to Profile
+        <% end %>
+      </div>
+
+      <% if @user_badges.any? %>
+        <div class="row">
+          <% @user_badges.each do |user_badge| %>
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                  <div class="text-center mb-3">
+                    <i class="bi bi-award text-warning" style="font-size: 3rem;"></i>
+                  </div>
+                  <h5 class="card-title text-center"><%= user_badge.badge.name %></h5>
+                  <p class="card-text text-muted"><%= user_badge.badge.description %></p>
+                  <div class="text-center">
+                    <small class="text-muted">
+                      <i class="bi bi-calendar-check"></i>
+                      Earned <%= time_ago_in_words(user_badge.awarded_at) %> ago
+                    </small>
+                    <br>
+                    <small class="text-muted">
+                      <%= user_badge.awarded_at.strftime("%B %d, %Y") %>
+                    </small>
+                  </div>
+                  <div class="text-center mt-3">
+                    <%= link_to "View Badge Details", badge_path(user_badge.badge), class: "btn btn-sm btn-outline-primary" %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+
+        <div class="alert alert-success mt-4">
+          <i class="bi bi-trophy"></i>
+          <strong>Total Badges Earned:</strong> <%= @user_badges.count %>
+        </div>
+      <% else %>
+        <div class="alert alert-info">
+          <i class="bi bi-info-circle"></i>
+          <%= @user == current_user ? "You haven't" : "#{@user.name} hasn't" %> earned any badges yet.
+          Keep participating in challenges to earn achievements!
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

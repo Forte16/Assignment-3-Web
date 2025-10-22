@@ -1,0 +1,102 @@
+<%= form_with model: challenge, local: true do |f| %>
+  <% if challenge.errors.any? %>
+    <div class="alert alert-danger">
+      <h5><%= pluralize(challenge.errors.count, "error") %> prohibited this challenge from being saved:</h5>
+      <ul class="mb-0">
+        <% challenge.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :title, class: "form-label" %>
+    <%= f.text_field :title, class: "form-control #{'is-invalid' if challenge.errors[:title].any?}",
+        placeholder: "e.g., 30-Day Fitness Challenge", required: true, autofocus: true %>
+    <% if challenge.errors[:title].any? %>
+      <div class="invalid-feedback d-block">
+        <%= challenge.errors[:title].join(', ') %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :description, class: "form-label" %>
+    <%= f.text_area :description, class: "form-control #{'is-invalid' if challenge.errors[:description].any?}",
+        rows: 4, placeholder: "Describe the challenge goals, activities, and rules...", required: true %>
+    <small class="form-text text-muted">Provide a clear description of what participants need to do</small>
+    <% if challenge.errors[:description].any? %>
+      <div class="invalid-feedback d-block">
+        <%= challenge.errors[:description].join(', ') %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :category, class: "form-label" %>
+    <%= f.select :category,
+        options_for_select([
+          ['Fitness', 'Fitness'],
+          ['Running', 'Running'],
+          ['Cycling', 'Cycling'],
+          ['Strength Training', 'Strength Training'],
+          ['Yoga', 'Yoga'],
+          ['Meditation', 'Meditation'],
+          ['Nutrition', 'Nutrition'],
+          ['Weight Loss', 'Weight Loss'],
+          ['Habit Building', 'Habit Building'],
+          ['Reading', 'Reading'],
+          ['Other', 'Other']
+        ], challenge.category),
+        { include_blank: 'Select a category' },
+        { class: "form-select #{'is-invalid' if challenge.errors[:category].any?}", required: true } %>
+    <% if challenge.errors[:category].any? %>
+      <div class="invalid-feedback d-block">
+        <%= challenge.errors[:category].join(', ') %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= f.label :start_date, class: "form-label" %>
+      <%= f.datetime_local_field :start_date, class: "form-control #{'is-invalid' if challenge.errors[:start_date].any?}",
+          required: true, min: Time.current.strftime("%Y-%m-%dT%H:%M") %>
+      <% if challenge.errors[:start_date].any? %>
+        <div class="invalid-feedback d-block">
+          <%= challenge.errors[:start_date].join(', ') %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <%= f.label :end_date, class: "form-label" %>
+      <%= f.datetime_local_field :end_date, class: "form-control #{'is-invalid' if challenge.errors[:end_date].any?}",
+          required: true, min: Time.current.strftime("%Y-%m-%dT%H:%M") %>
+      <% if challenge.errors[:end_date].any? %>
+        <div class="invalid-feedback d-block">
+          <%= challenge.errors[:end_date].join(', ') %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :point_rule, "Point Allocation Rules (Optional)", class: "form-label" %>
+    <%= f.text_area :point_rule, class: "form-control #{'is-invalid' if challenge.errors[:point_rule].any?}",
+        rows: 3, placeholder: "e.g., 10 points per workout completed, 5 points for daily check-in" %>
+    <small class="form-text text-muted">Explain how participants can earn points</small>
+    <% if challenge.errors[:point_rule].any? %>
+      <div class="invalid-feedback d-block">
+        <%= challenge.errors[:point_rule].join(', ') %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= f.submit challenge.new_record? ? "Create Challenge" : "Update Challenge",
+        class: "btn btn-primary" %>
+    <%= link_to "Cancel", challenge.new_record? ? challenges_path : challenge, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

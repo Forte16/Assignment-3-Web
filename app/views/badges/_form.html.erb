@@ -1,0 +1,41 @@
+<%= form_with model: badge, local: true do |f| %>
+  <% if badge.errors.any? %>
+    <div class="alert alert-danger">
+      <h5><%= pluralize(badge.errors.count, "error") %> prohibited this badge from being saved:</h5>
+      <ul class="mb-0">
+        <% badge.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= f.label :name, class: "form-label" %>
+    <%= f.text_field :name, class: "form-control #{'is-invalid' if badge.errors[:name].any?}",
+        placeholder: "e.g., First Challenge Complete", required: true, autofocus: true %>
+    <% if badge.errors[:name].any? %>
+      <div class="invalid-feedback d-block">
+        <%= badge.errors[:name].join(', ') %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :description, class: "form-label" %>
+    <%= f.text_area :description, class: "form-control #{'is-invalid' if badge.errors[:description].any?}",
+        rows: 4, placeholder: "Describe what this badge represents and how to earn it...", required: true %>
+    <small class="form-text text-muted">Explain the achievement this badge recognizes</small>
+    <% if badge.errors[:description].any? %>
+      <div class="invalid-feedback d-block">
+        <%= badge.errors[:description].join(', ') %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= f.submit badge.new_record? ? "Create Badge" : "Update Badge",
+        class: "btn btn-primary" %>
+    <%= link_to "Cancel", badge.new_record? ? badges_path : badge, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

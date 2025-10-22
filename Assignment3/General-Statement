@@ -1,0 +1,32 @@
+Introduction
+
+In this course project, students will work in groups of up to 3 people, to design and implement a web application using Ruby on Rails. The goal is to create FitChallenge: a web application where users can create, join, and track progress on fitness or habit challenges. Each challenge has a creator, participants, and progress entries with points contributing to rankings. The system encourages engagement through gamification elements such as leaderboards, badges, and optional notifications.
+
+Project Overview
+The web application you will develop throughout this course aims to provide a dynamic platform where users can create, join, and track progress in fitness or habit-based challenges. Each challenge will have a clear goal, a defined duration, and a point system that rewards participants for consistently logging their progress.
+
+Users will start by creating an account and securely logging into the platform. Once authenticated, they can browse existing challenges, join those that interest them, and record their daily or weekly activities to earn points. The system will automatically update leaderboards to showcase the top participants, fostering friendly competition and motivation among users.
+
+In addition to joining challenges, users with the appropriate permissions will be able to create their own challenges, defining details such as the challenge name, description, start and end dates, and point allocation rules. This feature will allow the platform to grow organically as students add new and creative challenges for others to participate in.
+
+The application will also include role-based access control (commonly known as RBAC). Administrators will oversee the platform, ensuring that challenges follow community guidelines and managing overall system settings. Challenge creators will have control over the challenges they design, while participants will focus on joining challenges and tracking their progress.
+
+From a user experience perspective, the application should offer a clean and intuitive interface. Users should be able to quickly find challenges through filters or categories, view detailed challenge pages with participant rankings, and easily log their progress. Visual clarity, responsive layouts, and consistent design elements will be essential to creating a pleasant and engaging experience.
+
+On the technical side, the platform will be built using Ruby on Rails, following the MVC architecture and best practices for maintainable code. Students will incrementally implement functionality through multiple assignments, starting with data modeling and user stories, then moving on to CRUD operations, validations, authentication, and authorization, ultimately delivering a fully functional, polished web application by the end of the course.
+
+In essence, this project combines technical rigor and creative freedom: it challenges you to design a system that is not only functional and secure but also fun and motivating for its users, reflecting the real-world demands of modern web application development.
+
+Project Requirements
+This project will be developed across four checkpoints, leading to a final submission. Each checkpoint will serve as a progress marker and provide feedback to guide your development. These checkpoints include:
+
+Assignment 1: Tuesday, September 23rd
+Assignment 2: Tuesday, October 7th
+Assignment 3: Tuesday, October 28th
+Assignment 4: Tuesday, November 18th
+Demo: Class of Wednesday November 26th
+Each assignment and the final demo will carry a weight of 20% toward the final project grade.
+
+Important: Attendance to the demo is mandatory. If your group fails to present the demo, the project will be considered failed, regardless of the progress made in previous assignments.
+
+The final submission will include a fully working version of the application, a short presentation, and a live demo where you and your team will walk through the app, explain its structure, and showcase its core features. All code must be properly documented and follow clean coding standards.

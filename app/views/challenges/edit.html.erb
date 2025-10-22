@@ -1,0 +1,18 @@
+<% content_for :title, "Edit Challenge" %>
+
+<div class="container">
+  <div class="row justify-content-center mt-5">
+    <div class="col-lg-8">
+      <div class="card shadow">
+        <div class="card-body p-4">
+          <h1 class="card-title mb-4">
+            <i class="bi bi-pencil text-primary"></i>
+            Edit Challenge
+          </h1>
+
+          <%= render 'form', challenge: @challenge %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
