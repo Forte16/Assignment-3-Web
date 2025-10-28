@@ -9,7 +9,7 @@ class Challenge < ApplicationRecord
   validates :title, presence: true, length: { minimum: 3, maximum: 100 }
   validates :description, presence: true, length: { minimum: 10, maximum: 1000 }
   validates :category, presence: true, inclusion: {
-    in: %w[Fitness Running Cycling Strength\ Training Yoga Meditation Nutrition Weight\ Loss Habit\ Building Reading Other],
+    in: %w[Fitness Running Cycling Strength\ Training Yoga Meditation Nutrition Weight\ Loss Habit\ Building Reading Wellness Health Other],
     message: "%{value} is not a valid category"
   }
   validates :start_date, presence: true
